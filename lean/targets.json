@@ -24,6 +24,30 @@
           "value": "该恒等式在每个链长与每个谱参数下，给出转移矩阵关于哈密顿量的显式中心阶乘展开系数。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 is included, h₁=0 and m₀=1. The signed double factorial arguments can reach −1 and the target gives value 1 there. u=0, ±1 and the roots of 1+u² all remain in the domain.",
+        "correspondence": {
+          "conclusion": "The literal ordered transfer matrix equals the specified double sum of matrix polynomials.",
+          "correspondence": "The English and Chinese statements name the same parameters and formula. The frozen Lean file uses binary tensor words, ordered matrix products, an auxiliary diagonal sum and natural bounded sums, with integer indices for the double factorial quotient.",
+          "definitions": "The field convention on p. 4 and (C.9)–(C.15), (C.40), (C.44), (C.65) define the field, tensor operators, Hamiltonian, central factorial polynomials and double factorial quotient.",
+          "hypotheses": "F is algebraically closed of characteristic zero, n is positive and u is arbitrary in F.",
+          "reviewer": "site-review-JazyWbGQTb_VkoaRQCJdoIXIordR1IakjcxjML1Lsvk",
+          "scope": "Full Conjecture C.12 for this eight-vertex model. The Temperley–Lieb conjectures elsewhere in the paper are separate questions.",
+          "source_statement": "Poncini and Rasmussen, Integrability of planar-algebraic models, arXiv:2206.14462v2, p. 47, Conjecture C.12, equation (C.66). The journal retains both labels on printed p. 57."
+        },
+        "dependencies": "The terms use definitions in the frozen file and Mathlib field, polynomial, matrix and finite-sum operations. The fixed TrureTuring theorem is an independent proof dependency of Solution.lean.",
+        "domains": "Matrices act in the tensor-word basis of (F²)^⊗n. F is an algebraically closed field of characteristic zero. The chain lengths are positive integers and the spectral parameter ranges over all of F.",
+        "evidence": {
+          "audit_sha256": "7de48e2dce7244c9b11077e3cf8241402492a36a0904f8db6bebd1d59d07d2cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be2969766db14f12e752cb105bcc379765e1439dede8d2790e18a6e820f4be7f"
+        },
+        "nonvacuity": "Taking an algebraically closed characteristic-zero field such as ℂ supplies field instances for every positive n and u. With u=0 the transfer is 2I and the coefficient sum reduces to the same matrix.",
+        "preparer": "site-publication-7102fa3c83a22e738fb84fea0d2965c760340154",
+        "reviewer": "site-review-JazyWbGQTb_VkoaRQCJdoIXIordR1IakjcxjML1Lsvk",
+        "source_sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51",
+        "target_digest": "bd0f075ba387abb4c94cbc766f4593982d9f090d0d1aebdf45d230892774fbc9"
+      },
       "source": {
         "authors": [
           "Xavier Poncini",
@@ -35,7 +59,7 @@
         "revision": "7102fa3c83a22e738fb84fea0d2965c760340154",
         "sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd0f075ba387abb4c94cbc766f4593982d9f090d0d1aebdf45d230892774fbc9"
     }
   }
