@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every algebraically closed field $F$ of characteristic zero, every integer $n\\ge 1$, and every $u\\in F$",
+      "id": "field-length-parameter",
+      "lean_fragment": "∀ (F : Type) [Field F] [IsAlgClosed F] [CharZero F] (n : ℕ), 1 ≤ n → ∀ u : F,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-site matrix on an ordered pair of sites $a,b$",
+      "id": "vertex-and-boundary-weights",
+      "lean_fragment": "def PonciniRasmussenC12.Rcoef (u : F) (j k l m : Fin 2) : F :=\n  if j = m ∧ l = k then 1\n  else if j = l ∧ k = m ∧ j ≠ k then u\n  else if j = k ∧ l = m ∧ j ≠ l then u\n  else 0\n\ndef PonciniRasmussenC12.Kcoef (j k : Fin 2) : F := if j = k then 1 else 0\n\n/-- Embed the two-site operator into the tensor-word basis, in site order a, b. -/\ndef PonciniRasmussenC12.twoSite (N : ℕ) (u : F) (a b : Fin N) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) F :=\n  fun x y => if (∀ c, c ≠ a → c ≠ b → x c = y c) then PonciniRasmussenC12.Rcoef u (y a) (x a) (y b) (x b) else 0\n\ndef PonciniRasmussenC12.oneSite (N : ℕ) (a : Fin N) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) F :=\n  fun x y => if (∀ c, c ≠ a → x c = y c) then PonciniRasmussenC12.Kcoef (y a) (x a) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the following order from (C.12)–(C.13).",
+      "id": "ordered-row-and-partial-trace",
+      "lean_fragment": "def PonciniRasmussenC12.preTrace (n : ℕ) (u : F) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) F :=\n  ((List.ofFn fun i : Fin n => PonciniRasmussenC12.twoSite (n + 1) u (Fin.castSucc (Fin.rev i)) (Fin.last n)).prod *\n      PonciniRasmussenC12.oneSite (n + 1) 0) *\n    ((List.ofFn fun i : Fin n => PonciniRasmussenC12.twoSite (n + 1) u (Fin.last n) (Fin.castSucc i)).prod *\n      PonciniRasmussenC12.oneSite (n + 1) (Fin.last n))\n\ndef PonciniRasmussenC12.transfer (n : ℕ) (u : F) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F :=\n  fun x y => ∑ s : Fin 2, PonciniRasmussenC12.preTrace n u (Fin.snoc x s) (Fin.snoc y s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X_i$ for the bit flip $e_1\\leftrightarrow e_2$ on site $i$ of $V^{\\otimes n}$.",
+      "id": "hamiltonian-and-central-polynomials",
+      "lean_fragment": "def PonciniRasmussenC12.hamiltonian (n : ℕ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F :=\n  ∑ i : Fin n, if h : i.1 + 1 < n then\n    (fun x y => if (∀ c, c ≠ i → c ≠ ⟨i.1 + 1, h⟩ → x c = y c) ∧ x i ≠ y i ∧\n      x ⟨i.1 + 1, h⟩ ≠ y ⟨i.1 + 1, h⟩ then 1 else 0)\n  else 0\n\nnoncomputable def PonciniRasmussenC12.mPoly (j : ℕ) : Polynomial F :=\n  ∏ k ∈ Finset.range j, (Polynomial.X - Polynomial.C ((j : F) - 1 - 2 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $(-1)!!=0!!=1$ and $s!!=s(s-2)!!$ for integers $s\\ge 1$.",
+      "id": "double-factorial-quotient",
+      "lean_fragment": "noncomputable def PonciniRasmussenC12.dfBinom (n₁ n₂ : ℤ) : F :=\n  (n₁.toNat.doubleFactorial : F) /\n    ((n₂.toNat.doubleFactorial : F) * ((n₁ - n₂).toNat.doubleFactorial : F))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\check T_n(u)=2\\sum_{k=0}^{n-1}(1+u^2)^{n-k}(2u)^k",
+      "id": "matrix-expansion",
+      "lean_fragment": "PonciniRasmussenC12.transfer n u = (2 : F) •\n      ∑ k ∈ Finset.range n, ((1 + u ^ 2) ^ (n - k) * (2 * u) ^ k) •\n        ∑ j ∈ Finset.range (k / 2 + 1),\n          (PonciniRasmussenC12.dfBinom ((n : ℤ) - k - 2 + 2 * j) (2 * j) * (-1) ^ j /\n            ((k - 2 * j).factorial : F)) •\n            Polynomial.aeval (PonciniRasmussenC12.hamiltonian n : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F)\n              (PonciniRasmussenC12.mPoly (F := F) (k - 2 * j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7102fa3c83a22e738fb84fea0d2965c760340154",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the complete equation for the original vertex and boundary weights, ordered double row and auxiliary trace. The fixed TrureTuring theorem supplies a proof for every eligible field, length and spectral parameter.",
+      "credit": "Xavier Poncini and Jørgen Rasmussen posed this expansion as Conjecture B.12 in arXiv:2206.14462v1 on 29 June 2022 and as Conjecture C.12 in v2 and J. Stat. Mech. (2023) 073101, printed p. 57. They reported checking n=1 through 180. The TrureTuring declaration result at the cited commit supplies the complete formal proof.",
+      "motivation": "The authors show that this eight-vertex transfer operator is polynomial in its principal Hamiltonian and derive an interpolation formula. Their conjecture gives the coefficients explicitly in the central factorial basis.",
+      "statement": "For every algebraically closed field $F$ of characteristic zero, every integer $n\\ge 1$, and every $u\\in F$, does the transfer matrix $\\check T_n(u)$ of the eight-vertex model specified below satisfy the following identity?\n\n$$\n\\check T_n(u)=2\\sum_{k=0}^{n-1}(1+u^2)^{n-k}(2u)^k\n \\sum_{j=0}^{\\lfloor k/2\\rfloor}\n \\left(\\!\\binom{n-k-2+2j}{2j}\\!\\right)\n \\frac{(-1)^j\\,m_{k-2j}(h_n)}{(k-2j)!}.\n$$",
+      "title": "Poncini–Rasmussen Conjecture C.12 on the central factorial expansion of the eight-vertex transfer matrix"
+    },
+    "zh": {
+      "contribution": "冻结目标完整表达原模型的顶点权重、边界条件、有序双行乘积、辅助偏迹和式 (C.66)。所引 TrureTuring 定理给出了全部允许的域、链长和谱参数下的证明。",
+      "credit": "Xavier Poncini 与 Jørgen Rasmussen 于 2022 年 6 月 29 日在 arXiv:2206.14462v1 提出猜想 B.12，v2 与 2023 年期刊版第 57 页均编号为 C.12。原文报告核对了链长 1 至 180。完整形式化证明由固定 TrureTuring 提交中的 result 提供。",
+      "motivation": "原作者证明了该八顶点模型的转移矩阵是主哈密顿量的多项式，并给出插值公式。猜想进一步给出中心阶乘基下的显式系数。",
+      "statement": "对每个特征为零的代数闭域 $F$、每个整数 $n\\ge 1$ 以及每个 $u\\in F$，下述八顶点模型的转移矩阵 $\\check T_n(u)$ 是否满足以下恒等式？\n\n$$\n\\check T_n(u)=2\\sum_{k=0}^{n-1}(1+u^2)^{n-k}(2u)^k\n \\sum_{j=0}^{\\lfloor k/2\\rfloor}\n \\left(\\!\\binom{n-k-2+2j}{2j}\\!\\right)\n \\frac{(-1)^j\\,m_{k-2j}(h_n)}{(k-2j)!}.\n$$",
+      "title": "Poncini–Rasmussen 猜想 C.12：八顶点模型转移矩阵的中心阶乘展开"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-032929-1482-PonciniRasmussenC12TransferExpansion",
+  "review_scope": {
+    "boundary_cases": "n=1 is included, h₁=0 and m₀=1. The signed double factorial arguments can reach −1 and the target gives value 1 there. u=0, ±1 and the roots of 1+u² all remain in the domain.",
+    "correspondence": {
+      "conclusion": "The literal ordered transfer matrix equals the specified double sum of matrix polynomials.",
+      "correspondence": "The English and Chinese statements name the same parameters and formula. The frozen Lean file uses binary tensor words, ordered matrix products, an auxiliary diagonal sum and natural bounded sums, with integer indices for the double factorial quotient.",
+      "definitions": "The field convention on p. 4 and (C.9)–(C.15), (C.40), (C.44), (C.65) define the field, tensor operators, Hamiltonian, central factorial polynomials and double factorial quotient.",
+      "hypotheses": "F is algebraically closed of characteristic zero, n is positive and u is arbitrary in F.",
+      "reviewer": "site-review-JazyWbGQTb_VkoaRQCJdoIXIordR1IakjcxjML1Lsvk",
+      "scope": "Full Conjecture C.12 for this eight-vertex model. The Temperley–Lieb conjectures elsewhere in the paper are separate questions.",
+      "source_statement": "Poncini and Rasmussen, Integrability of planar-algebraic models, arXiv:2206.14462v2, p. 47, Conjecture C.12, equation (C.66). The journal retains both labels on printed p. 57."
+    },
+    "dependencies": "The terms use definitions in the frozen file and Mathlib field, polynomial, matrix and finite-sum operations. The fixed TrureTuring theorem is an independent proof dependency of Solution.lean.",
+    "domains": "Matrices act in the tensor-word basis of (F²)^⊗n. F is an algebraically closed field of characteristic zero. The chain lengths are positive integers and the spectral parameter ranges over all of F.",
+    "nonvacuity": "Taking an algebraically closed characteristic-zero field such as ℂ supplies field instances for every positive n and u. With u=0 the transfer is 2I and the coefficient sum reduces to the same matrix.",
+    "preparer": "site-publication-7102fa3c83a22e738fb84fea0d2965c760340154",
+    "reviewer": "site-review-JazyWbGQTb_VkoaRQCJdoIXIordR1IakjcxjML1Lsvk",
+    "source_sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51",
+    "target_digest": "bd0f075ba387abb4c94cbc766f4593982d9f090d0d1aebdf45d230892774fbc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xavier Poncini",
+      "Jørgen Rasmussen"
+    ],
+    "locator": "arXiv:2206.14462v2, Conjecture C.12 and equations (C.65)–(C.66), p. 47. The domain convention is on p. 4. The model is defined by (C.9)–(C.15), p. 42, and the Hamiltonian and polynomials by (C.40) and (C.44), p. 45.",
+    "path": "README.md",
+    "prior_credit": "Poncini and Rasmussen derived the transfer-matrix spectrum and the interpolation formula in Propositions C.4 and C.11. They posed the explicit coefficient formula as Conjecture C.12 and reported verification for n = 1 through 180. The TrureTuring declaration result at the cited revision proves the full double factorial expansion.",
+    "revision": "7102fa3c83a22e738fb84fea0d2965c760340154",
+    "sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51"
+  },
+  "source_digest": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51",
+  "sources": {
+    "README.md": {
+      "sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Piecewise\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.FieldTheory.IsAlgClosed.Basic\nimport Mathlib.LinearAlgebra.Matrix.Polynomial\n\nopen Matrix\n\nvariable {F : Type*} [Field F]\n\n/-- The vertex weights of (C.15). -/\ndef PonciniRasmussenC12.Rcoef (u : F) (j k l m : Fin 2) : F :=\n  if j = m ∧ l = k then 1\n  else if j = l ∧ k = m ∧ j ≠ k then u\n  else if j = k ∧ l = m ∧ j ≠ l then u\n  else 0\n\ndef PonciniRasmussenC12.Kcoef (j k : Fin 2) : F := if j = k then 1 else 0\n\n/-- Embed the two-site operator into the tensor-word basis, in site order a, b. -/\ndef PonciniRasmussenC12.twoSite (N : ℕ) (u : F) (a b : Fin N) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) F :=\n  fun x y => if (∀ c, c ≠ a → c ≠ b → x c = y c) then PonciniRasmussenC12.Rcoef u (y a) (x a) (y b) (x b) else 0\n\ndef PonciniRasmussenC12.oneSite (N : ℕ) (a : Fin N) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) F :=\n  fun x y => if (∀ c, c ≠ a → x c = y c) then PonciniRasmussenC12.Kcoef (y a) (x a) else 0\n\n/-- The decreasing row, first boundary, increasing row, and auxiliary boundary of (C.12). -/\ndef PonciniRasmussenC12.preTrace (n : ℕ) (u : F) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) F :=\n  ((List.ofFn fun i : Fin n => PonciniRasmussenC12.twoSite (n + 1) u (Fin.castSucc (Fin.rev i)) (Fin.last n)).prod *\n      PonciniRasmussenC12.oneSite (n + 1) 0) *\n    ((List.ofFn fun i : Fin n => PonciniRasmussenC12.twoSite (n + 1) u (Fin.last n) (Fin.castSucc i)).prod *\n      PonciniRasmussenC12.oneSite (n + 1) (Fin.last n))\n\ndef PonciniRasmussenC12.transfer (n : ℕ) (u : F) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F :=\n  fun x y => ∑ s : Fin 2, PonciniRasmussenC12.preTrace n u (Fin.snoc x s) (Fin.snoc y s)\n\n/-- The sum of adjacent pairs of bit flips in (C.40). -/\ndef PonciniRasmussenC12.hamiltonian (n : ℕ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F :=\n  ∑ i : Fin n, if h : i.1 + 1 < n then\n    (fun x y => if (∀ c, c ≠ i → c ≠ ⟨i.1 + 1, h⟩ → x c = y c) ∧ x i ≠ y i ∧\n      x ⟨i.1 + 1, h⟩ ≠ y ⟨i.1 + 1, h⟩ then 1 else 0)\n  else 0\n\nnoncomputable def PonciniRasmussenC12.mPoly (j : ℕ) : Polynomial F :=\n  ∏ k ∈ Finset.range j, (Polynomial.X - Polynomial.C ((j : F) - 1 - 2 * k))\n\n/-- The quotient (C.65). On the arguments in (C.66), the only negative argument of\na double factorial can be −1, and its `toNat` gives the value 0!! = 1. -/\nnoncomputable def PonciniRasmussenC12.dfBinom (n₁ n₂ : ℤ) : F :=\n  (n₁.toNat.doubleFactorial : F) /\n    ((n₂.toNat.doubleFactorial : F) * ((n₁ - n₂).toNat.doubleFactorial : F))\n\n/-- Poncini–Rasmussen, arXiv:2206.14462v2, Conjecture C.12, equation (C.66). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [IsAlgClosed F] [CharZero F] (n : ℕ), 1 ≤ n → ∀ u : F,\n    PonciniRasmussenC12.transfer n u = (2 : F) •\n      ∑ k ∈ Finset.range n, ((1 + u ^ 2) ^ (n - k) * (2 * u) ^ k) •\n        ∑ j ∈ Finset.range (k / 2 + 1),\n          (PonciniRasmussenC12.dfBinom ((n : ℤ) - k - 2 + 2 * j) (2 * j) * (-1) ^ j /\n            ((k - 2 * j).factorial : F)) •\n            Polynomial.aeval (PonciniRasmussenC12.hamiltonian n : Matrix (Fin n → Fin 2) (Fin n → Fin 2) F)\n              (PonciniRasmussenC12.mPoly (F := F) (k - 2 * j))\n",
+    "state": "preparing",
+    "target_digest": "bd0f075ba387abb4c94cbc766f4593982d9f090d0d1aebdf45d230892774fbc9"
+  },
+  "target_id": "proposition"
+}

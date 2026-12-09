@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included, as are u=0, u=±1 and roots of 1+u².",
+      "clause": "field-length-parameter",
+      "conclusion": "An instance of equation (C.66) is required for every choice of F, n and u.",
+      "definitions": "The paper's positive integer convention on p. 4 is encoded by a natural number and 1 ≤ n.",
+      "dependencies": "The Mathlib field classes and natural-number arithmetic supply the domain.",
+      "hypotheses": "Field, algebraic closedness and characteristic zero are explicit instance binders. The only numeric hypothesis is positivity of n.",
+      "nonvacuity": "For instance F=ℂ and n=1 give an entire one-parameter family of required equalities.",
+      "quantifiers": "Every field F in the target universe, positive chain length and field element u. There is no genericity condition on u.",
+      "scope_and_credit": "Xavier Poncini and Jørgen Rasmussen are the proposers. This is B.12 in arXiv v1 (2022), and C.12 in v2 and the journal (2023).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u=0 the operator is the swap on the two active basis coordinates. Its diagonal agreement case still has weight 1.",
+      "clause": "vertex-and-boundary-weights",
+      "conclusion": "The forward and reversed site embeddings implement (C.9) and (C.10), and the one-site embeddings give both matrices in (C.11). The weight table is invariant under exchanging input and output together, so the paper's matrix-unit indexing and the manuscript's action convention agree for these weights.",
+      "definitions": "Two-valued local coordinates identify the two standard basis vectors of F². The Rcoef cases are the exchange coefficient 1, two coefficients u and zero otherwise. Kcoef is the Kronecker delta. Equality on spectator sites makes their action the identity.",
+      "dependencies": "Finite word matrices and decidable comparison on Fin 2 supply the tensor-coordinate representation.",
+      "hypotheses": "The two site indices are distinct in the row construction. The local weights are precisely those of (C.15).",
+      "nonvacuity": "For two distinct active sites a swapped bit pair appears with coefficient 1, and an unequal diagonal bit pair has coefficient u.",
+      "quantifiers": "The input and output word indices range independently over all binary basis words.",
+      "scope_and_credit": "This table is Poncini and Rasmussen's specific eight-vertex model with identity boundaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 each row contains one factor. At u=0 the two reversed lists of swaps cancel, leaving the identity before the auxiliary trace.",
+      "clause": "ordered-row-and-partial-trace",
+      "conclusion": "Both products in order with the two boundaries give (C.12). Summing entries with the same appended bit in row and column gives the auxiliary partial trace in (C.13).",
+      "definitions": "Fin.castSucc embeds physical indices and Fin.last n is the auxiliary site. List.ofFn with Fin.rev runs from the last physical site to the first, while the other list runs forward and reverses the roles of physical and auxiliary sites.",
+      "dependencies": "List products use matrix multiplication. Fin.snoc and finite summation implement trace on the last factor.",
+      "hypotheses": "The first boundary acts on physical site one and the last boundary on the auxiliary site. Both use the delta coefficients.",
+      "nonvacuity": "The u=0 transfer is 2 times the physical identity matrix, with 2 nonzero in characteristic zero.",
+      "quantifiers": "The two rows each contain n ordered factors, and the contraction sums over both auxiliary basis states.",
+      "scope_and_credit": "The construction is the paper's transfer operator addressed by C.12. The later proof uses the literal product as its input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last physical site contributes zero to the adjacent-pair sum. Thus h₁=0. The empty product gives m₀=1, and m₁(x)=x.",
+      "clause": "hamiltonian-and-central-polynomials",
+      "conclusion": "The right side evaluates precisely these polynomials at this matrix, using Polynomial.aeval.",
+      "definitions": "Inequality on the two active binary coordinates means exactly changing each bit. All other coordinates agree. The polynomial roots are r−1−2a in F.",
+      "dependencies": "Mathlib's finite sums, polynomial products and matrix algebra evaluation.",
+      "hypotheses": "The Hamiltonian is the renormalised principal Hamiltonian of (C.40), and (C.44) supplies the polynomials.",
+      "nonvacuity": "At n=2 the sole summand exchanges the two-bit word with its bitwise complement, and the degree-one polynomial gives the Hamiltonian itself.",
+      "quantifiers": "Each adjacent pair i,i+1 occurs once. The polynomial product includes all indices 0 through r−1 at degree r.",
+      "scope_and_credit": "The Hamiltonian and polynomials are Poncini and Rasmussen's definitions in Appendix C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper edge k=n−1 gives A−B=−1. When j=0 at that edge A=−1 too, giving coefficient 1.",
+      "clause": "double-factorial-quotient",
+      "conclusion": "The quotient is the coefficient in (C.66) for every term in the two allowed ranges.",
+      "definitions": "Lean implements (C.65) as the quotient A!! divided by B!!(A−B)!! in F. The subtraction is in ℤ before converting factorial arguments.",
+      "dependencies": "Mathlib's Nat.doubleFactorial and the field operations. The integer bounds justify the conversion to natural arguments.",
+      "hypotheses": "The bounds imply B≥0, A−B≥−1 and A≥−1. The only negative value that can be converted to zero is −1, whose double factorial is also 1.",
+      "nonvacuity": "Each denominator factorial is a positive integer in the used range and its cast is nonzero in characteristic zero.",
+      "quantifiers": "For every summand, the two integer inputs are A=n−k−2+2j and B=2j.",
+      "scope_and_credit": "The quotient is (C.65), used at the exact indices printed in (C.66).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the right side is 2(1+u²)I. At 1+u²=0 each outer term vanishes and the paper's spectrum likewise gives zero.",
+      "clause": "matrix-expansion",
+      "conclusion": "Equality of the full transfer matrix with the stated linear combination of matrix polynomial evaluations is exactly equation (C.66).",
+      "definitions": "The nested ranges give those bounds. The outer factors are 2 and (1+u²)^(n−k)(2u)^k. The inner scalar has the double factorial quotient, (−1)^j, and division by (k−2j)!.",
+      "dependencies": "The target uses local definitions and Mathlib. The fixed TrureTuring result proves the target by the scalar identity on the Walsh eigenbasis.",
+      "hypotheses": "The ranges ensure n−k≥1 and k−2j≥0. Those exponents and factorial indices agree with natural subtraction.",
+      "nonvacuity": "At u=0 the k=0 term yields 2I, in agreement with the ordered row and trace.",
+      "quantifiers": "For each positive n and every u, sum k from 0 to n−1 and j from 0 to floor(k/2), both inclusive.",
+      "scope_and_credit": "The authors proved polynomial integrability, eigenvalues and interpolation and reported verifying (C.66) for n≤180. The fixed result at 150fa8326d7ceb83d193426db10090878718f520 quantifies over every eligible n and u.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be2969766db14f12e752cb105bcc379765e1439dede8d2790e18a6e820f4be7f",
+  "repository": "lean4human/L4H-20261209-032929-1482-PonciniRasmussenC12TransferExpansion",
+  "reviewer_operation": "site-review-JazyWbGQTb_VkoaRQCJdoIXIordR1IakjcxjML1Lsvk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the field and both universal indices, all local weights, both boundaries and product directions, the partial trace, the Hamiltonian and matrix polynomial, the signed double factorial quotient, and the full nested sum. I checked them against the fixed v2 statement and definitions, the same assertion in arXiv v1 B.12 and the journal C.12. The authors' spectral and interpolation results and reported finite checks have separate credit from the later complete Lean proof.",
+  "source_digest": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51",
+  "target_id": "proposition"
+}
