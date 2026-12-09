@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-032929-1482-PonciniRasmussenC12TransferExpansion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every algebraically closed field $F$ of characteristic zero, every integer $n\\ge 1$, and every $u\\in F$, does the transfer matrix $\\check T_n(u)$ of the eight-vertex model specified below satisfy the following identity?\n\n$$\n\\check T_n(u)=2\\sum_{k=0}^{n-1}(1+u^2)^{n-k}(2u)^k\n \\sum_{j=0}^{\\lfloor k/2\\rfloor}\n \\left(\\!\\binom{n-k-2+2j}{2j}\\!\\right)\n \\frac{(-1)^j\\,m_{k-2j}(h_n)}{(k-2j)!}.\n$$",
+          "title": "Poncini–Rasmussen Conjecture C.12 on the central factorial expansion of the eight-vertex transfer matrix",
+          "value": "The identity gives explicit central factorial coefficients in the Hamiltonian for every chain length and every spectral parameter."
+        },
+        "zh": {
+          "statement": "对每个特征为零的代数闭域 $F$、每个整数 $n\\ge 1$ 以及每个 $u\\in F$，下述八顶点模型的转移矩阵 $\\check T_n(u)$ 是否满足以下恒等式？\n\n$$\n\\check T_n(u)=2\\sum_{k=0}^{n-1}(1+u^2)^{n-k}(2u)^k\n \\sum_{j=0}^{\\lfloor k/2\\rfloor}\n \\left(\\!\\binom{n-k-2+2j}{2j}\\!\\right)\n \\frac{(-1)^j\\,m_{k-2j}(h_n)}{(k-2j)!}.\n$$",
+          "title": "Poncini–Rasmussen 猜想 C.12：八顶点模型转移矩阵的中心阶乘展开",
+          "value": "该恒等式在每个链长与每个谱参数下，给出转移矩阵关于哈密顿量的显式中心阶乘展开系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xavier Poncini",
+          "Jørgen Rasmussen"
+        ],
+        "locator": "arXiv:2206.14462v2, Conjecture C.12 and equations (C.65)–(C.66), p. 47. The domain convention is on p. 4. The model is defined by (C.9)–(C.15), p. 42, and the Hamiltonian and polynomials by (C.40) and (C.44), p. 45.",
+        "path": "README.md",
+        "prior_credit": "Poncini and Rasmussen derived the transfer-matrix spectrum and the interpolation formula in Propositions C.4 and C.11. They posed the explicit coefficient formula as Conjecture C.12 and reported verification for n = 1 through 180. The TrureTuring declaration result at the cited revision proves the full double factorial expansion.",
+        "revision": "7102fa3c83a22e738fb84fea0d2965c760340154",
+        "sha256": "2c247991bccc0193004935600f49abc44127d9657bd987b12f468db869e1ba51"
+      },
+      "state": "preparing",
+      "target_digest": "bd0f075ba387abb4c94cbc766f4593982d9f090d0d1aebdf45d230892774fbc9"
+    }
+  }
 }
